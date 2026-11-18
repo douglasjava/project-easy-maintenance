@@ -1,7 +1,7 @@
 # TASK-458 — Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado
 
 ## Status
-🔨 Em execução (aprovado por Douglas em 18/11/2026)
+🔵 Em `staging` (api#243, web#176, 18/11/2026) — promoção junto com api#242 e web#175, aguardando validação do Douglas
 
 ## Tipo
 FULL_STACK
@@ -50,3 +50,9 @@ Hoje o morador só entra no sistema pelo formulário de chamado (QR Code). No pi
 
 ## Riscos
 - Pendência única por telefone: cadastro pendente segura também um chamado do mesmo número até a aprovação (comportamento atual mantido).
+
+## Entrega (18/11/2026)
+- **API (api#243):** V161 (`kind`), `POST /public/resident-registrations`, aprovação sem chamado para `CADASTRO`, resumo do WhatsApp do síndico. Suíte com 2154 testes e 0 falhas.
+- **Web (web#176):** página `/moradores/{código}`, bloco "Enviar link para um morador" no card do QR Code e etiqueta em Pendentes.
+- **Validação local (MySQL):** cadastro → Pendentes → aprovar cria MORADOR com opt-in e 0 chamados; "já cadastrado"; 422/404/429; cadastro→chamado e chamado→cadastro; tela no navegador e links `wa.me` conferidos.
+- **QA manual:** [TASK-QA-MAN-031](../QA/tasks/TASK-QA-MAN-031.md) C6–C10.

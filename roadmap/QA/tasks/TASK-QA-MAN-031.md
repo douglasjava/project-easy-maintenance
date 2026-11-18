@@ -52,6 +52,11 @@ anexos) estão no [QA-MAN-033](TASK-QA-MAN-033.md).
 | C3 | Foto e depois a descrição | O chamado fica com a foto |
 | C4 | "Meus chamados" | Só os chamados dele |
 | C5 | Número desconhecido escreve | Mensagem neutra com QR Code / convite / Minha Conta, 1 vez por dia |
+| C6 | (TASK-458) Síndico, no card do QR Code da empresa, digita nome e celular e toca **WhatsApp** em "Cadastro de morador" | Abre o WhatsApp dele com "Olá, Nome! Para se cadastrar como morador do <condomínio>, use este link: …/moradores/…"; **Copiar** copia o link |
+| C7 | Morador novo abre `/moradores/{código}`, preenche e marca o check | "Cadastro enviado!"; síndico recebe e-mail e WhatsApp com "Cadastro de morador (sem chamado)"; em Pessoas → Pendentes aparece com a etiqueta |
+| C8 | Síndico aprova o cadastro (painel ou botão do WhatsApp) | Pessoa entra em Moradores com a unidade e o check; **nenhum** chamado é aberto; o morador passa a entrar nos avisos e, ao escrever ao bot, recebe o termo (C1) |
+| C9 | O mesmo celular abre `/moradores` de novo | "Você já está cadastrado" |
+| C10 | Com o cadastro ainda pendente, o morador abre um chamado | A pendência vira de chamado; ao aprovar, a pessoa é criada **e** o chamado é aberto |
 
 ### D. Conselheiro
 | # | Ação | Esperado |
