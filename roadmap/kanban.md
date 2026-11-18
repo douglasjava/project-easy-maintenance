@@ -2441,7 +2441,7 @@ _Vazio_
 | [TASK-455](tasks/TASK-455.md) | Nome do condomínio no template de protocolo do morador (v2) — ⏸️ **standby** | 🔵 Baixo | — | WhatsApp |
 | [TASK-456](tasks/TASK-456.md) | Nome do condomínio no template de aprovação de morador (v2) — ⏸️ **standby** | 🔵 Baixo | EPIC-040 | WhatsApp |
 | [TASK-457](tasks/TASK-457.md) | Desativar template de código de opt-in do morador (sem uso) — ⏸️ **standby** | 🔵 Baixo | — | WhatsApp |
-| [TASK-458](tasks/TASK-458.md) | Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado — 🔵 **em `staging`** (api#243, web#176) | 🟠 Alto | EPIC-040 | Piloto |
+| [TASK-458](tasks/TASK-458.md) | Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado — ✅ **em produção** (api#242, web#175, 18/11/2026) | 🟠 Alto | EPIC-040 | Piloto |
 | [TASK-316](tasks/TASK-316.md) | Catálogo de tipos: global curado × tipos próprios da organização | 🟡 Médio | Qualidade de dados | — |
 | ~~[TASK-318](tasks/TASK-318.md)~~ | ~~Segurança: reforçar a validação do webhook de pagamentos~~ | 🔴 Alto | Segurança / Billing | — |
 | ~~[TASK-319](tasks/TASK-319.md)~~ | ~~Nova Empresa: tipo aparece selecionado mas vai vazio (422)~~ | 🟠 Alto | Frontend | — |

@@ -1,7 +1,7 @@
 # TASK-458 — Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado
 
 ## Status
-🔵 Em `staging` (api#243, web#176, 18/11/2026) — promoção junto com api#242 e web#175, aguardando validação do Douglas
+✅ Em produção — validado por Douglas e promovido em 18/11/2026 (api#242, web#175)
 
 ## Tipo
 FULL_STACK
