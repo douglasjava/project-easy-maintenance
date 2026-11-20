@@ -1,7 +1,7 @@
 # TASK-459 — Quadro de chamados funcional no tablet e no celular (mover cards pelo toque)
 
 ## Status
-📋 A fazer
+🧪 Em staging (web#179) — aguarda teste em tablet/celular reais
 
 ## Tipo
 FRONTEND
@@ -43,3 +43,8 @@ Causa (`src/app/resident-tickets/page.tsx`): o quadro usa `@dnd-kit/core` só co
 
 ## Riscos
 - Toque longo pode conflitar com o menu de contexto/seleção de texto do navegador: aplicar `touch-action: none` só na alça/card arrastável ou `user-select: none` no card, e testar em iOS Safari e Chrome Android.
+
+## Entrega (20/11/2026)
+- **Web (web#179):** sensores mouse + toque longo (250 ms) + teclado; "Mover para:" em cada card; sem seleção de texto no toque longo. Só `src/app/resident-tickets/page.tsx`, sem API.
+- **Validação local:** "Mover para" e arraste com mouse mudam o status; toque simulado — curto não arrasta, longo move; segurar o botão não arrasta. `tsc`/`eslint` limpos.
+- **Falta:** teste em iPad/Safari e Android/Chrome reais e layout no celular.
