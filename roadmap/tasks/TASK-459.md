@@ -1,7 +1,7 @@
 # TASK-459 — Quadro de chamados funcional no tablet e no celular (mover cards pelo toque)
 
 ## Status
-🧪 Em staging (web#179) — aguarda teste em tablet/celular reais
+🚀 Em produção (web#180, 20/11/2026) — aguarda teste do Douglas em tablet/celular reais
 
 ## Tipo
 FRONTEND
