@@ -1,7 +1,7 @@
 # TASK-471 — Patrimônio: página do QR e "Avisar um problema" pelo chamado
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#252, web#185, 24/11/2026)
 
 ## Tipo
 FULL_STACK
@@ -45,3 +45,7 @@ Spec aprovada: [Patrimônio](../../docs/superpowers/specs/2026-11-24-patrimonio-
 
 ## Riscos
 - QR público: por isso a página mostra o mínimo e o token é aleatório.
+
+## Entrega (24/11/2026)
+- **api#252, web#185:** `/public/asset-tags/{token}` (rate limit) e página `/asset-tags/{token}`; chamado já preenchido via `?asset=` (§4.8).
+- Suíte da API verde (2224 testes); `tsc`/`eslint`/jest limpos no web.

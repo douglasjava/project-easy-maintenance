@@ -1,7 +1,7 @@
 # TASK-469 — Patrimônio: telas da lista, ficha, cadastro e baixa
 
 ## Status
-📋 A fazer
+🧪 Em staging (web#183, 24/11/2026)
 
 ## Tipo
 FRONTEND
@@ -43,3 +43,7 @@ Spec aprovada: [Patrimônio](../../docs/superpowers/specs/2026-11-24-patrimonio-
 - [ ] Baixa mostra o aviso quando o item é mantido
 - [ ] READER não vê o menu nem a rota
 - [ ] Layout no celular
+
+## Entrega (24/11/2026)
+- **web#183:** Menu Patrimônio, lista, ficha, novo/editar, transferir, baixa, anexos, seletor de locais, bloco na tela do item.
+- Suíte da API verde (2224 testes); `tsc`/`eslint`/jest limpos no web.

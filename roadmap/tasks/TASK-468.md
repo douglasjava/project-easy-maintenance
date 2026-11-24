@@ -1,7 +1,7 @@
 # TASK-468 — Patrimônio: modelo, locais, movimentações e API
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#251, 24/11/2026)
 
 ## Tipo
 BACKEND
@@ -51,3 +51,7 @@ Spec aprovada: [Patrimônio](../../docs/superpowers/specs/2026-11-24-patrimonio-
 
 ## Riscos
 - Corrida no número sequencial: travar a organização (como o protocolo do chamado) ao gerar.
+
+## Entrega (24/11/2026)
+- **api#251:** Módulo `fixed_assets` (V164): bens, locais padronizados sem duplicar, histórico, baixa (D12), trazer da manutenção, anexos com cota do plano.
+- Suíte da API verde (2224 testes); `tsc`/`eslint`/jest limpos no web.

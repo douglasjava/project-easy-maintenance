@@ -1,7 +1,7 @@
 # TASK-472 — Patrimônio: conferência (inventário físico) e relatório
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#253, web#186, web#187, 24/11/2026)
 
 ## Tipo
 FULL_STACK
@@ -39,3 +39,7 @@ Spec aprovada: [Patrimônio](../../docs/superpowers/specs/2026-11-24-patrimonio-
 - [ ] Relatório com as três listas e PDF
 - [ ] Só uma conferência aberta por empresa
 - [ ] READER/visitante não conseguem marcar
+
+## Entrega (24/11/2026)
+- **api#253, web#186, web#187:** Conferência (V165): iniciar, "Encontrado aqui" pela etiqueta, progresso, encerrar, relatório e PDF.
+- Suíte da API verde (2224 testes); `tsc`/`eslint`/jest limpos no web.

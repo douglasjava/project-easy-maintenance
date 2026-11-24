@@ -2451,12 +2451,12 @@ _Vazio_
 | [TASK-465](tasks/TASK-465.md) | Bot do morador: pedir documentos do condomínio — 🚀 **em produção** (api#250, 24/11/2026) | 🟠 Alto | EPIC-045 | Documentos |
 | [TASK-466](tasks/TASK-466.md) | Bot do síndico: "Enviar documento" — 🚀 **em produção** (api#250, 24/11/2026) | 🟡 Médio | EPIC-045 | Documentos |
 | [TASK-467](tasks/TASK-467.md) | QA do EPIC-045 (documentos do condomínio) — 🟡 **QA local OK e testado pelo Douglas** (falta bot com WhatsApp real em produção) | 🟠 Alto | EPIC-045 | Documentos |
-| [TASK-468](tasks/TASK-468.md) | Patrimônio: modelo, locais, movimentações e API — 📋 **a fazer** | 🟠 Alto | EPIC-046 | Patrimônio |
-| [TASK-469](tasks/TASK-469.md) | Patrimônio: telas da lista, ficha, cadastro e baixa — 📋 **a fazer** | 🟠 Alto | EPIC-046 | Patrimônio |
-| [TASK-470](tasks/TASK-470.md) | Patrimônio: etiquetas com QR Code (PDF) — 📋 **a fazer** | 🟡 Médio | EPIC-046 | Patrimônio |
-| [TASK-471](tasks/TASK-471.md) | Patrimônio: página do QR e "Avisar um problema" pelo chamado — 📋 **a fazer** | 🟠 Alto | EPIC-046 | Patrimônio |
-| [TASK-472](tasks/TASK-472.md) | Patrimônio: conferência (inventário físico) e relatório — 📋 **a fazer** | 🟠 Alto | EPIC-046 | Patrimônio |
-| [TASK-473](tasks/TASK-473.md) | QA do EPIC-046 (patrimônio) — 📋 **a fazer** | 🟠 Alto | EPIC-046 | Patrimônio |
+| [TASK-468](tasks/TASK-468.md) | Patrimônio: modelo, locais, movimentações e API — 🧪 **em staging** (api#251) | 🟠 Alto | EPIC-046 | Patrimônio |
+| [TASK-469](tasks/TASK-469.md) | Patrimônio: telas da lista, ficha, cadastro e baixa — 🧪 **em staging** (web#183) | 🟠 Alto | EPIC-046 | Patrimônio |
+| [TASK-470](tasks/TASK-470.md) | Patrimônio: etiquetas com QR Code (PDF) — 🧪 **em staging** (api#254, web#184) | 🟡 Médio | EPIC-046 | Patrimônio |
+| [TASK-471](tasks/TASK-471.md) | Patrimônio: página do QR e "Avisar um problema" pelo chamado — 🧪 **em staging** (api#252, web#185) | 🟠 Alto | EPIC-046 | Patrimônio |
+| [TASK-472](tasks/TASK-472.md) | Patrimônio: conferência (inventário físico) e relatório — 🧪 **em staging** (api#253, web#186, web#187) | 🟠 Alto | EPIC-046 | Patrimônio |
+| [TASK-473](tasks/TASK-473.md) | QA do EPIC-046 (patrimônio) — 🟡 **QA local OK** (falta etiqueta real e celular) | 🟠 Alto | EPIC-046 | Patrimônio |
 | [TASK-316](tasks/TASK-316.md) | Catálogo de tipos: global curado × tipos próprios da organização | 🟡 Médio | Qualidade de dados | — |
 | ~~[TASK-318](tasks/TASK-318.md)~~ | ~~Segurança: reforçar a validação do webhook de pagamentos~~ | 🔴 Alto | Segurança / Billing | — |
 | ~~[TASK-319](tasks/TASK-319.md)~~ | ~~Nova Empresa: tipo aparece selecionado mas vai vazio (422)~~ | 🟠 Alto | Frontend | — |

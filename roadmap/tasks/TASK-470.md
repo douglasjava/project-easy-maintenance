@@ -1,7 +1,7 @@
 # TASK-470 — Patrimônio: etiquetas com QR Code (PDF)
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#254, web#184, 24/11/2026)
 
 ## Tipo
 FULL_STACK
@@ -40,3 +40,7 @@ Spec aprovada: [Patrimônio](../../docs/superpowers/specs/2026-11-24-patrimonio-
 
 ## Riscos
 - Medida da folha diferente da etiqueta comprada.
+
+## Entrega (24/11/2026)
+- **api#254, web#184:** Tela `/fixed-assets/labels` e PDF A4 3 × 8 (configurável); marca etiquetas impressas.
+- Suíte da API verde (2224 testes); `tsc`/`eslint`/jest limpos no web.
