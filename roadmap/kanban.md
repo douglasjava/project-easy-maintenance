@@ -2443,8 +2443,8 @@ _Vazio_
 | [TASK-457](tasks/TASK-457.md) | Desativar template de código de opt-in do morador (sem uso) — ⏸️ **standby** | 🔵 Baixo | — | WhatsApp |
 | [TASK-458](tasks/TASK-458.md) | Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado — ✅ **em produção** (api#242, web#175, 18/11/2026) | 🟠 Alto | EPIC-040 | Piloto |
 | [TASK-459](tasks/TASK-459.md) | Quadro de chamados funcional no tablet e no celular (mover cards pelo toque) — 🚀 **em produção** (web#180, 20/11/2026), falta teste em aparelho real | 🟠 Alto | — | Piloto |
-| [TASK-460](tasks/TASK-460.md) | Template `cadastro_morador_aprovado_v1` na Meta (aviso de cadastro aprovado + botão "Abrir um chamado") — ✅ **criado na Meta** (24/11/2026) | 🟠 Alto | EPIC-040 | WhatsApp |
-| [TASK-461](tasks/TASK-461.md) | Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado) — 🧪 **em staging** (api#244) | 🟠 Alto | EPIC-040 | WhatsApp |
+| [TASK-460](tasks/TASK-460.md) | Template `cadastro_morador_aprovado_v1` na Meta (aviso de cadastro aprovado + botão "Abrir um chamado") — ⏳ **criado na Meta, aguardando aprovação** (24/11/2026) | 🟠 Alto | EPIC-040 | WhatsApp |
+| [TASK-461](tasks/TASK-461.md) | Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado) — 🧪 **em staging** (api#244), PR main api#245 aguardando a Meta | 🟠 Alto | EPIC-040 | WhatsApp |
 | [TASK-316](tasks/TASK-316.md) | Catálogo de tipos: global curado × tipos próprios da organização | 🟡 Médio | Qualidade de dados | — |
 | ~~[TASK-318](tasks/TASK-318.md)~~ | ~~Segurança: reforçar a validação do webhook de pagamentos~~ | 🔴 Alto | Segurança / Billing | — |
 | ~~[TASK-319](tasks/TASK-319.md)~~ | ~~Nova Empresa: tipo aparece selecionado mas vai vazio (422)~~ | 🟠 Alto | Frontend | — |
