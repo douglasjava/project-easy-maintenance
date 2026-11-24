@@ -2444,7 +2444,13 @@ _Vazio_
 | [TASK-458](tasks/TASK-458.md) | Cadastro do morador por link (`/moradores/{código}`), sem abrir chamado — ✅ **em produção** (api#242, web#175, 18/11/2026) | 🟠 Alto | EPIC-040 | Piloto |
 | [TASK-459](tasks/TASK-459.md) | Quadro de chamados funcional no tablet e no celular (mover cards pelo toque) — 🚀 **em produção** (web#180, 20/11/2026), falta teste em aparelho real | 🟠 Alto | — | Piloto |
 | [TASK-460](tasks/TASK-460.md) | Template `cadastro_morador_aprovado_v1` na Meta (aviso de cadastro aprovado + botão "Abrir um chamado") — ✅ **aprovado pela Meta** (24/11/2026) | 🟠 Alto | EPIC-040 | WhatsApp |
-| [TASK-461](tasks/TASK-461.md) | Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado) — 🚀 **em produção** (api#245, 24/11/2026), falta validar envio real | 🟠 Alto | EPIC-040 | WhatsApp |
+| [TASK-461](tasks/TASK-461.md) | Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado) — ✅ **em produção e validado** (api#245, 24/11/2026) | 🟠 Alto | EPIC-040 | WhatsApp |
+| [TASK-462](tasks/TASK-462.md) | Documentos do condomínio: modelo, armazenamento e API — 📋 **a fazer** | 🟠 Alto | EPIC-045 | Documentos |
+| [TASK-463](tasks/TASK-463.md) | Tela "Documentos do condomínio" (Empresa) — 📋 **a fazer** | 🟠 Alto | EPIC-045 | Documentos |
+| [TASK-464](tasks/TASK-464.md) | WhatsApp: envio de documento (PDF) pelo bot — 📋 **a fazer** | 🟡 Médio | EPIC-045 | Documentos |
+| [TASK-465](tasks/TASK-465.md) | Bot do morador: pedir documentos do condomínio — 📋 **a fazer** | 🟠 Alto | EPIC-045 | Documentos |
+| [TASK-466](tasks/TASK-466.md) | Bot do síndico: "Enviar documento" — 📋 **a fazer** | 🟡 Médio | EPIC-045 | Documentos |
+| [TASK-467](tasks/TASK-467.md) | QA do EPIC-045 (documentos do condomínio) — 📋 **a fazer** | 🟠 Alto | EPIC-045 | Documentos |
 | [TASK-316](tasks/TASK-316.md) | Catálogo de tipos: global curado × tipos próprios da organização | 🟡 Médio | Qualidade de dados | — |
 | ~~[TASK-318](tasks/TASK-318.md)~~ | ~~Segurança: reforçar a validação do webhook de pagamentos~~ | 🔴 Alto | Segurança / Billing | — |
 | ~~[TASK-319](tasks/TASK-319.md)~~ | ~~Nova Empresa: tipo aparece selecionado mas vai vazio (422)~~ | 🟠 Alto | Frontend | — |

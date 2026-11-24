@@ -1,7 +1,7 @@
 # TASK-461 — Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado)
 
 ## Status
-🚀 Em produção (api#245, 24/11/2026) — falta validar o envio real em PRD (com e sem chamado)
+✅ Em produção e validado pelo Douglas (api#245, 24/11/2026)
 
 ## Tipo
 BACKEND
