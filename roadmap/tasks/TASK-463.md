@@ -1,7 +1,7 @@
 # TASK-463 — Tela "Documentos do condomínio" (Empresa)
 
 ## Status
-🧪 Em staging (web#181, 24/11/2026)
+🚀 Em produção (api#250 / web#182, 24/11/2026; staging: )
 
 ## Tipo
 FRONTEND

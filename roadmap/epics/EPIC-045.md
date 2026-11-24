@@ -1,7 +1,7 @@
 # EPIC-045 — Documentos do condomínio (regulamento, convenção, atas e outros)
 
 ## Status
-🧪 Em staging — criado e implementado em 24/11/2026 (api#246–249, web#181); QA local feita e testado pelo Douglas; PRs para main abertas (api#250, web#182). Falta validar o bot com WhatsApp real em produção.
+🚀 Em produção (api#250, web#182, 24/11/2026). Falta validar o bot com WhatsApp real; guia para a síndica piloto gerado (PDF).
 
 ## Objetivo
 O síndico guarda os documentos de governança do condomínio num lugar só (tela ou bot) e o morador recebe pedindo ao bot, só o que o síndico marcou como visível.

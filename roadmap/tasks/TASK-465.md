@@ -1,7 +1,7 @@
 # TASK-465 — Bot do morador: pedir documentos do condomínio
 
 ## Status
-🧪 Em staging (api#248, 24/11/2026)
+🚀 Em produção (api#250 / web#182, 24/11/2026; staging: )
 
 ## Tipo
 BACKEND

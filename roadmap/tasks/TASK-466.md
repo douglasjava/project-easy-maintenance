@@ -1,7 +1,7 @@
 # TASK-466 — Bot do síndico: "Enviar documento"
 
 ## Status
-🧪 Em staging (api#249, 24/11/2026)
+🚀 Em produção (api#250 / web#182, 24/11/2026; staging: )
 
 ## Tipo
 BACKEND

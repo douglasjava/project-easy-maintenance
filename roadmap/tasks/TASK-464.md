@@ -1,7 +1,7 @@
 # TASK-464 — WhatsApp: envio de documento (PDF) pelo bot
 
 ## Status
-🧪 Em staging (api#247, 24/11/2026)
+🚀 Em produção (api#250 / web#182, 24/11/2026; staging: )
 
 ## Tipo
 BACKEND
