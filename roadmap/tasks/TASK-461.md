@@ -28,7 +28,7 @@ Hoje (`ResidentIdentityApprovalService.approve`) a aprovação cria a pessoa e, 
    - template `cadastro_morador_aprovado_v1`, corpo `{{1}}` = nome do morador, `{{2}}` = nome do condomínio;
    - botão de URL dinâmica = código da organização (link `/chamados/{código}`), usando o `buttonUrlParam` que o `WhatsAppClient` já suporta.
 2. **Ordem no fluxo com chamado:** primeiro o aviso de cadastro aprovado, depois o protocolo do chamado (o que já existe). O morador recebe as duas mensagens.
-3. **Configuração com desligamento:** `notification.whatsapp.resident-approved-template-name` vazio por padrão = não envia. Permite deployar o código antes de a Meta aprovar e ligar só depois, sem quebrar envio.
+3. **Configuração com desligamento:** `notification.whatsapp.resident-approved-template-name` (padrão `cadastro_morador_aprovado_v1`, já aprovado); vazio = não envia, para desligar sem deploy.
 4. **Falha de envio não desfaz a aprovação:** envio best-effort com log de erro (mesmo padrão do protocolo do morador, enviado dentro do fluxo de aprovação).
 5. Sem envio na reprovação e sem envio para quem não marcou o check.
 
