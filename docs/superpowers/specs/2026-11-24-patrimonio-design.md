@@ -49,7 +49,7 @@ O síndico (ou o gestor de qualquer empresa) não sabe com segurança o que a em
 
 ### 4.1 O bem
 
-Módulo novo (ex.: `assets_registry` ou `patrimony`), com tabela própria (ex.: `patrimony_assets`). Campos:
+Módulo novo **`fixed_assets`** (o pacote `assets` já é dos itens de manutenção e não pode ser confundido), com tabelas próprias (`fixed_assets`, `fixed_asset_locations`, `fixed_asset_movements`, `fixed_asset_inventory_checks`, `fixed_asset_inventory_check_entries`). Campos do bem:
 
 | Campo | Obrigatório | Observação |
 |---|---|---|
@@ -93,6 +93,20 @@ Módulo novo (ex.: `assets_registry` ou `patrimony`), com tabela própria (ex.: 
 
 Seguem o protótipo. Menu lateral: **Patrimônio**.
 
+**Nomes de rotas** (D15): rotas internas em inglês e com nome que diga o que são. Nada de rota de uma letra.
+
+| Tela | Rota web | API |
+|---|---|---|
+| Lista | `/fixed-assets` | `GET /fixed-assets` |
+| Novo | `/fixed-assets/new` | `POST /fixed-assets` |
+| Ficha | `/fixed-assets/{id}` | `GET/PUT /fixed-assets/{id}` |
+| Etiquetas | `/fixed-assets/labels` | `GET /fixed-assets/labels.pdf` |
+| Conferências | `/fixed-assets/inventory-checks` e `/fixed-assets/inventory-checks/{id}` | `/fixed-assets/inventory-checks...` |
+| Locais (só a API do seletor) | — | `GET/POST /fixed-asset-locations` |
+| Página do QR (pública ou logada) | `/asset-tags/{token}` | `GET /public/asset-tags/{token}` |
+
+O construtor decide o resto das sub-rotas da API (baixa, transferência, anexos, importar da manutenção) seguindo esse padrão.
+
 - **Lista:**
   - contadores: bens ativos, valor de compra somado, na garantia e baixados;
   - busca por nome ou número; filtros por local e situação (ativos, baixados, todos);
@@ -118,7 +132,7 @@ Seguem o protótipo. Menu lateral: **Patrimônio**.
 
 ### 4.4 Etiquetas
 
-- O QR leva a `https://{web}/p/{token}`, que qualquer câmera de celular lê.
+- O QR leva a `https://{web}/asset-tags/{token}`, que qualquer câmera de celular lê.
 - **PDF de etiquetas** em A4, para folhas de etiquetas adesivas comuns. Cada etiqueta tem o QR, o número, o nome (cortado se for longo) e o nome da empresa.
 - **Escolha do que imprimir:** todos os ativos, só os ainda não impressos (guardar a data da última impressão) ou por local. Também dá para imprimir uma etiqueta só, a partir da ficha.
 - *Decisão do Claude:* o formato da folha é configurável no código, começando com uma grade de 3 × 8 etiquetas de cerca de 63,5 × 33,9 mm, um formato comum de etiqueta A4. O construtor confirma as medidas com uma folha real.
@@ -138,7 +152,7 @@ Seguem o protótipo. Menu lateral: **Patrimônio**.
 
 ### 4.6 Ler o QR
 
-`/p/{token}` é uma rota do web:
+`/asset-tags/{token}` é uma rota do web:
 
 - **Logado com acesso a mais de uma empresa** e a empresa ativa não é a do bem, mas ele tem ADMIN ou SÍNDICO na empresa do bem: o sistema troca para a empresa do bem e abre a ficha (D11).
 - **ADMIN ou SÍNDICO logado na empresa do bem:** abre a ficha. Com conferência aberta, mostra o bloco "Encontrado aqui" com o local e o estado (versão compacta, para o celular).
@@ -147,7 +161,7 @@ Seguem o protótipo. Menu lateral: **Patrimônio**.
   - Botão **"Avisar um problema com este item"**, **só quando a empresa é condomínio** (`companyType = CONDOMINIUM`, D14). Nos outros segmentos a página mostra só a identificação do bem, porque o chamado público foi feito para morador (CPF, apartamento, aprovação do síndico). O botão abre o formulário de chamado que já existe (`/chamados/{código da empresa}`) com a descrição preenchida: `Problema no bem PAT-0042 – Cadeira do salão (Salão de festas): `. O resto é o fluxo de chamado de hoje. **A estrutura do chamado não muda.**
   - Bem baixado mostra "Este item não está mais em uso", sem o botão.
   - Token inexistente mostra uma página "Etiqueta não encontrada".
-- **API pública:** `GET /public/patrimony/{token}` devolve só os campos públicos e é liberada no `TenantFilter` e no `SecurityConfig`, com `@RateLimit` por IP, como as outras públicas.
+- **API pública:** `GET /public/asset-tags/{token}` devolve só os campos públicos e é liberada no `TenantFilter` e no `SecurityConfig`, com `@RateLimit` por IP, como as outras públicas.
 
 ### 4.7 Fora da tela, para depois
 
@@ -155,6 +169,20 @@ Seguem o protótipo. Menu lateral: **Patrimônio**.
 - Gestão de locais (renomear, juntar).
 - Empréstimo de ferramentas.
 - Estoque (§8).
+
+### 4.8 "Avisar um problema" dentro do fluxo de chamado que já existe
+
+**Como o chamado público funciona hoje:**
+1. `/chamados/{código}` pede o **CPF** e guarda no `sessionStorage` (`resident-ticket-cpf:{código}`).
+2. Vai para `/chamados/{código}/meus-chamados`. Essa tela exige o CPF da sessão (sem ele, volta ao passo 1), lista os chamados da pessoa e só mostra o formulário depois do botão **"Abrir novo chamado"**. É ali que fica a descrição.
+
+**Como o bem entra nesse fluxo** (D16): sem mudar a API do chamado e sem pular a identificação.
+- O botão da página do bem leva para `/chamados/{código}?asset={token}`.
+- **Passo do CPF:** se não há CPF na sessão, pede normalmente e, ao seguir, **leva o `?asset=` junto** para `meus-chamados`. Se já há CPF na sessão, vai direto para `meus-chamados?asset={token}`.
+- **`meus-chamados?asset={token}`:** busca o bem em `GET /public/asset-tags/{token}`, **abre o formulário já aberto** (sem precisar tocar em "Abrir novo chamado") e preenche a descrição com `Problema no bem PAT-0042 – Cadeira do salão (Salão de festas): `. O restante (nome, celular, apto, categoria, check do WhatsApp) é o de hoje. A categoria sugerida é **Manutenção**.
+- O texto **não vem pela URL**: a URL leva só o token, e o texto é montado com os campos públicos que o servidor devolve. Isso evita alguém mandar um link com texto inventado.
+- Token inválido, de bem baixado ou de outra empresa: o formulário segue normal, sem preencher, e o `?asset=` é ignorado.
+- **O que muda no código existente:** só as duas páginas do chamado (repassar o parâmetro e abrir o formulário preenchido). API, identidade, aprovação e protocolo continuam iguais.
 
 ## 5. Decisões
 
@@ -174,13 +202,15 @@ Seguem o protótipo. Menu lateral: **Patrimônio**.
 | D12 | Baixa sempre conclui; o item vinculado só é excluído se não tiver histórico, senão avisa e mantém | Douglas (opção a) |
 | D13 | Todos os planos, sem limite de bens; foto e nota fiscal contam na cota de upload | Douglas |
 | D14 | "Avisar um problema" na página pública só para condomínio | Douglas |
+| D15 | Rotas internas em inglês e com nome claro: `/fixed-assets...`; página do QR em `/asset-tags/{token}` | Douglas |
+| D16 | O bem entra no chamado de hoje por `?asset={token}`, passando pelo CPF e abrindo o formulário já preenchido | Douglas (pediu o detalhamento) / Claude (desenho) |
 
 ## 6. Quebra sugerida em tasks
 
 1. **API, modelo:** bem, locais (com padronização e chave única), movimentações, CRUD, baixa (com exclusão opcional do item), "Trazer da manutenção", consulta por `itemId`, anexos (nota fiscal e foto), migrations.
 2. **Web, lista, ficha e formulários:** lista, ficha, novo e editar, transferir, baixa, trazer da manutenção, seletor de locais, bloco no item de manutenção.
 3. **Etiquetas:** PDF de etiquetas (todas, não impressas, por local, uma).
-4. **QR e página pública:** rota `/p/{token}`, API pública com limite, página mínima e "Avisar um problema" com o chamado preenchido.
+4. **QR e página pública:** rota `/asset-tags/{token}`, API pública com limite, página mínima e o encaixe no fluxo do chamado (§4.8).
 5. **Conferência:** API (abrir, marcar, encerrar, relatório) e telas web e celular, com o relatório em PDF.
 6. **QA manual do épico.**
 
