@@ -1,7 +1,7 @@
 # TASK-461 — Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado)
 
 ## Status
-📋 A fazer — depende da aprovação do template ([TASK-460](TASK-460.md))
+🧪 Em staging (api#244, 24/11/2026) — template aprovado (TASK-460); falta promover e validar o envio real em PRD
 
 ## Tipo
 BACKEND
@@ -29,7 +29,7 @@ Hoje (`ResidentIdentityApprovalService.approve`) a aprovação cria a pessoa e, 
    - botão de URL dinâmica = código da organização (link `/chamados/{código}`), usando o `buttonUrlParam` que o `WhatsAppClient` já suporta.
 2. **Ordem no fluxo com chamado:** primeiro o aviso de cadastro aprovado, depois o protocolo do chamado (o que já existe). O morador recebe as duas mensagens.
 3. **Configuração com desligamento:** `notification.whatsapp.resident-approved-template-name` vazio por padrão = não envia. Permite deployar o código antes de a Meta aprovar e ligar só depois, sem quebrar envio.
-4. **Falha de envio não desfaz a aprovação:** enviar depois do commit (mesmo padrão das outras notificações do morador), com log de erro.
+4. **Falha de envio não desfaz a aprovação:** envio best-effort com log de erro (mesmo padrão do protocolo do morador, enviado dentro do fluxo de aprovação).
 5. Sem envio na reprovação e sem envio para quem não marcou o check.
 
 ## Critérios de Aceite
@@ -48,3 +48,8 @@ Hoje (`ResidentIdentityApprovalService.approve`) a aprovação cria a pessoa e, 
 ## Riscos
 - No fluxo com chamado são duas mensagens seguidas; aceitável no piloto. Se incomodar, avaliar juntar (exigiria mexer no protocolo — [TASK-455](TASK-455.md)).
 - Telefone do morador em formato inválido para E.164: tratar igual ao envio do protocolo (log e segue).
+
+## Entrega (24/11/2026)
+- **API (api#244):** `ResidentTicketWhatsAppNotificationService.notifyRegistrationApproved` (nome + condomínio, botão = código do condomínio) chamado em `ResidentIdentityApprovalService.approve` para quem marcou o check, antes de abrir o chamado retido. Propriedade `notification.whatsapp.resident-approved-template-name` (env `WHATSAPP_RESIDENT_APPROVED_TEMPLATE`, padrão `cadastro_morador_aprovado_v1`; vazio desliga).
+- **Testes:** 6 novos no serviço de notificação + aprovação com/sem chamado, sem check e reprovação; suíte com 2160 testes e 0 falhas.
+- **Falta:** validar o envio real em PRD (cadastro sem chamado e com chamado, com check).

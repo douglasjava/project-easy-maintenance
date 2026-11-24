@@ -1,7 +1,7 @@
 # TASK-460 — Template "cadastro aprovado" do morador (`cadastro_morador_aprovado_v1`) na Meta
 
 ## Status
-📋 A fazer — **Douglas monta e submete na Meta**
+✅ Template criado na Meta pelo Douglas (24/11/2026)
 
 ## Tipo
 INFRA / CONFIG (template WhatsApp)
