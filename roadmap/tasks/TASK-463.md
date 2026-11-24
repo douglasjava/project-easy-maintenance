@@ -1,7 +1,7 @@
 # TASK-463 — Tela "Documentos do condomínio" (Empresa)
 
 ## Status
-📋 A fazer
+🧪 Em staging (web#181, 24/11/2026)
 
 ## Tipo
 FRONTEND
@@ -41,3 +41,7 @@ Spec aprovada: [Documentos do condomínio](../../docs/superpowers/specs/2026-11-
 - [ ] Zelador/leitor não veem o menu nem acessam a rota
 - [ ] "Avisar moradores" abre o WhatsApp com o texto certo
 - [ ] Funciona no celular
+
+## Entrega (24/11/2026)
+- **web#181:** Bloco "Documentos do condomínio" na página da empresa (só ADMIN/SYNDIC, X-Org-Id da página), modal de envio/substituição, visibilidade, baixar, excluir com confirmação, "Avisar moradores". `condoDocuments.test.ts` (7).
+- Suíte da API verde (2198 testes) / lint e tsc limpos no web.

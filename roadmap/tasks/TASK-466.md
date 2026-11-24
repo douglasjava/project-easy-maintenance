@@ -1,7 +1,7 @@
 # TASK-466 — Bot do síndico: "Enviar documento"
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#249, 24/11/2026)
 
 ## Tipo
 BACKEND
@@ -39,3 +39,7 @@ Spec aprovada: [Documentos do condomínio](../../docs/superpowers/specs/2026-11-
 - [ ] PDF solto continua indo para o fluxo de manutenção
 - [ ] Nenhuma entrada existente do menu some
 - [ ] Testes unitários do fluxo
+
+## Entrega (24/11/2026)
+- **api#249:** `AssistantCondoDocumentUploadService` (rascunho): "enviar documento"/"atualizar o regulamento"... → PDF → tipo → data/título → visibilidade (sugere a atual na substituição) → Salvar. Capacidade `ENVIAR_DOCUMENTO`; entrada por texto (menu do síndico já tem 10 linhas).
+- Suíte da API verde (2198 testes) / lint e tsc limpos no web.

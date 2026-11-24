@@ -1,7 +1,7 @@
 # TASK-465 — Bot do morador: pedir documentos do condomínio
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#248, 24/11/2026)
 
 ## Tipo
 BACKEND
@@ -45,3 +45,7 @@ Spec aprovada: [Documentos do condomínio](../../docs/superpowers/specs/2026-11-
 - [ ] Sexto pedido no dia recebe a mensagem de limite
 - [ ] Morador de dois condomínios escolhe o condomínio
 - [ ] Testes unitários dos casos acima
+
+## Entrega (24/11/2026)
+- **api#248:** `AssistantCondoDocumentService`: palavras antes da IA (mensagem inteira), botão no menu do morador e linha no do conselheiro (`PEDIR_DOCUMENTOS`), lista até 10, limite diário por telefone (V163 `condo_document_deliveries`, `assistant.documents.daily-limit`).
+- Suíte da API verde (2198 testes) / lint e tsc limpos no web.

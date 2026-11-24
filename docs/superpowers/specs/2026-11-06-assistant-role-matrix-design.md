@@ -274,3 +274,11 @@ card oficial antes de definir como o custo do aviso entra na precificação.
 7. Personas Zelador e Fornecedor + fluxo 📝 com validação do síndico.
 8. Avisos do prédio (entidade, escolha de destinatários, estimativa de custo antes do envio, teto mensal, template HSM de utilidade).
 9. Limite de IA por persona.
+
+## Adendo — EPIC-045 (24/11/2026)
+Duas capacidades novas, da spec [Documentos do condomínio](2026-11-24-documentos-do-condominio-design.md):
+
+| Capacidade | ADMIN | SYNDIC | READER | CONS | ZEL | MOR | FORN |
+|---|---|---|---|---|---|---|---|
+| `PEDIR_DOCUMENTOS` (pedir documentos visíveis ao bot) | — | — | — | ✅ | — | ✅ | — |
+| `ENVIAR_DOCUMENTO` (guardar documento mandando o PDF ao bot) | ✅ | ✅ | — | — | — | — | — |

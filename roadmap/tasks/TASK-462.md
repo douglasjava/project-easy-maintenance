@@ -1,7 +1,7 @@
 # TASK-462 — Documentos do condomínio: modelo, armazenamento e API
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#246, 24/11/2026)
 
 ## Tipo
 BACKEND
@@ -44,3 +44,7 @@ Spec aprovada: [Documentos do condomínio](../../docs/superpowers/specs/2026-11-
 - [ ] Documento não aparece em conformidade, dossiê, relatórios nem anexos de item/manutenção
 - [ ] Auditoria registrada com o canal
 - [ ] Testes unitários e suíte verde
+
+## Entrega (24/11/2026)
+- **api#246:** V162 `condo_documents`, módulo `condo_documents`, API `/condo-documents`, `storeFromBot`/`listVisibleToResidents`, URL assinada de leitura no S3. `CondoDocumentServiceTest` (15).
+- Suíte da API verde (2198 testes) / lint e tsc limpos no web.

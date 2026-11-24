@@ -1,7 +1,7 @@
 # TASK-464 — WhatsApp: envio de documento (PDF) pelo bot
 
 ## Status
-📋 A fazer
+🧪 Em staging (api#247, 24/11/2026)
 
 ## Tipo
 BACKEND
@@ -39,3 +39,7 @@ Spec aprovada: [Documentos do condomínio](../../docs/superpowers/specs/2026-11-
 
 ## Riscos
 - A Meta baixa pela URL no momento do envio: validade curta demais pode falhar. Alternativa: subir a mídia na Meta e mandar `media_id`.
+
+## Entrega (24/11/2026)
+- **api#247:** `WhatsAppClient.sendDocument` (document por link) e `AssistantReplyPort.sendDocument` (boolean, respeita dry-run). Validade do link configurável na TASK-465 (`assistant.documents.link-ttl-minutes`).
+- Suíte da API verde (2198 testes) / lint e tsc limpos no web.
