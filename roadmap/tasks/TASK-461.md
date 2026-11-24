@@ -1,7 +1,7 @@
 # TASK-461 — Avisar o morador pelo WhatsApp quando o síndico aprovar o cadastro (com e sem chamado)
 
 ## Status
-🧪 Em staging (api#244, 24/11/2026) — PR para main aberta (api#245), Douglas mergeia após a Meta aprovar o template; depois validar o envio real em PRD
+🚀 Em produção (api#245, 24/11/2026) — falta validar o envio real em PRD (com e sem chamado)
 
 ## Tipo
 BACKEND
