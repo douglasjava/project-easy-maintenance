@@ -1,6 +1,6 @@
 # Patrimônio: bens da empresa com etiqueta QR e conferência
 
-> **Status:** 📝 Rascunho para aprovação do Douglas
+> **Status:** ✅ APROVADA por Douglas em 24/11/2026. Épico: [EPIC-046](../../../roadmap/epics/EPIC-046.md), tasks TASK-468 a TASK-473.
 > **Data:** 24/11/2026
 > **Protótipo navegável:** https://claude.ai/artifact/WZFeeh3ET2v7j6RCBLxjkp (v2, com o seletor de locais)
 > **Origem:** concorrência (Easy Alert anuncia "patrimônio, ferramentas e material sob controle"). Douglas quer o patrimônio no produto: saber o que a empresa tem e de quem é a guarda.
