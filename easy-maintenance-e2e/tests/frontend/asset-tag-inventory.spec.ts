@@ -33,27 +33,36 @@ async function cookieOnlySession(page: Page) {
   return res.json();
 }
 
-test.beforeAll(async () => {
-  const api = await playwrightRequest.newContext({ baseURL: API_BASE_URL });
-  admin = await loginAs(api, EMAIL, PASSWORD);
-  const headers = { Authorization: `Bearer ${admin.token}`, 'X-Org-Id': admin.orgId };
-  const created = await api.post(`${API}/fixed-assets`, { headers, data: { name: `Regressão etiqueta ${RUN}`, location: 'Portaria E2E' } });
-  expect(created.status()).toBeLessThan(300);
-  asset = await created.json();
-
-  const current = await api.get(`${API}/fixed-assets/inventory-checks/current`, { headers });
-  if (current.status() === 200 && (await current.text())) {
-    checkId = (await current.json()).summary.id;
-  } else {
-    const started = await api.post(`${API}/fixed-assets/inventory-checks`, { headers });
-    expect(started.status()).toBeLessThan(300);
-    checkId = (await started.json()).summary.id;
-  }
-  // A conferência guarda a lista de bens ao abrir: um bem criado depois ainda pode ser marcado pela etiqueta.
-  await api.dispose();
+test.describe('Câmera liberada para o leitor — TASK-475', () => {
+  test('o site libera a câmera para si mesmo (Permissions-Policy)', async ({ request }) => {
+    // Com "camera=()" o navegador recusa a câmera sem perguntar e o leitor mostra "Não foi possível abrir a câmera".
+    const res = await request.get('/fixed-assets/inventory-checks');
+    const policy = res.headers()['permissions-policy'] ?? '';
+    expect(policy).toMatch(/camera=\(self\)/);
+  });
 });
 
 test.describe('Etiqueta do patrimônio e leitor da Conferência — TASK-475', () => {
+  test.beforeAll(async () => {
+    const api = await playwrightRequest.newContext({ baseURL: API_BASE_URL });
+    admin = await loginAs(api, EMAIL, PASSWORD);
+    const headers = { Authorization: `Bearer ${admin.token}`, 'X-Org-Id': admin.orgId };
+    const created = await api.post(`${API}/fixed-assets`, { headers, data: { name: `Regressão etiqueta ${RUN}`, location: 'Portaria E2E' } });
+    expect(created.status()).toBeLessThan(300);
+    asset = await created.json();
+
+    const current = await api.get(`${API}/fixed-assets/inventory-checks/current`, { headers });
+    if (current.status() === 200 && (await current.text())) {
+      checkId = (await current.json()).summary.id;
+    } else {
+      const started = await api.post(`${API}/fixed-assets/inventory-checks`, { headers });
+      expect(started.status()).toBeLessThan(300);
+      checkId = (await started.json()).summary.id;
+    }
+    // A conferência guarda a lista de bens ao abrir: um bem criado depois ainda pode ser marcado pela etiqueta.
+    await api.dispose();
+  });
+
   test('visitante vê só a identificação, "Avisar um problema" e "Entrar para conferir"', async ({ page }) => {
     await page.goto(`/asset-tags/${asset.tagToken}`);
     await expect(page.getByRole('heading', { name: asset.name })).toBeVisible();

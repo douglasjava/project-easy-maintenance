@@ -1,7 +1,7 @@
 # TASK-475 — Patrimônio: leitura da etiqueta reconhece o gestor logado + leitor de QR dentro da Conferência
 
 ## Status
-🧪 Em staging (25/11/2026): web#191 mergeada na staging. PR para a main: web#192 (sem mudança na API). Falta testar a câmera em iPhone e Android reais.
+🧪 Em staging (25/11/2026): web#191 → main web#192 (em produção). Correção da câmera: web#193 na staging, PR para a main web#194. Falta testar a câmera em iPhone e Android reais depois do deploy.
 
 ## Tipo
 BUGFIX + melhoria — FRONTEND (sem mudança na API)
@@ -115,6 +115,18 @@ uma correção agora e o leitor depois.
   - aba nova só com cookie mostra a visão de gestão e marca o bem;
   - leitor: avisos, marcação, busca pelo número e contagem atualizada (3 de 5).
 - **Regressão:** `easy-maintenance-e2e/tests/frontend/asset-tag-inventory.spec.ts` passou 3/3. O usuário com acesso negado está coberto pela regra (403 com detalhe → visitante, sem o link), mas não tem teste e2e, porque o e2e não tem um usuário só leitor.
+
+## Teste em Android real (25/11/2026) — câmera não abriu
+- **Sintoma:** "Ler etiqueta" mostrou "Não foi possível abrir a câmera neste aparelho", sem pedir permissão. A busca
+  pelo número funcionou. Nada nos logs, porque a falha acontece só no navegador.
+- **Causa:** o site envia o cabeçalho `Permissions-Policy: camera=()` em todas as páginas (TASK-013). Ele proíbe a
+  câmera até para o próprio site, e o navegador recusa sem perguntar. A biblioteca de leitura transforma a recusa em
+  "câmera não encontrada", por isso a tela disse "indisponível" e não "bloqueada".
+- **Correção (web#193):** `camera=(self)`, ou seja, só o próprio site usa a câmera e terceiros continuam bloqueados.
+  O leitor consulta o navegador para diferenciar câmera bloqueada de indisponível.
+- **Regressão:** o e2e confere `camera=(self)` no cabeçalho (roda sem a API).
+- **Lição:** o e2e roda sem câmera e não pegou o problema. Recurso de hardware precisa de teste em aparelho real antes
+  de dar a task como pronta.
 
 ## Como rodar a regressão
 Em `easy-maintenance-e2e`, com a API e a web em modo dev:
