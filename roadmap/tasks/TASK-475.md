@@ -1,10 +1,10 @@
 # TASK-475 — Patrimônio: leitura da etiqueta reconhece o gestor logado + leitor de QR dentro da Conferência
 
 ## Status
-📋 Backlog (aberta em 25/11/2026)
+🧪 Em staging (25/11/2026): web#191 mergeada na staging. PR para a main: web#192 (sem mudança na API). Falta testar a câmera em iPhone e Android reais.
 
 ## Tipo
-BUGFIX + melhoria — FRONTEND (sem mudança de API prevista)
+BUGFIX + melhoria — FRONTEND (sem mudança na API)
 
 ## Categoria
 Patrimônio — etiqueta QR e Conferência
@@ -84,15 +84,41 @@ uma correção agora e o leitor depois.
   usuário (D11). O leitor da Conferência **não** troca: a conferência é de uma empresa só.
 
 ## Critérios de Aceite
-- [ ] ADMIN/SÍNDICO logado sem "Lembrar de mim" lê a etiqueta pela câmera do celular (aba nova) e vê a visão de
+- [x] ADMIN/SÍNDICO logado sem "Lembrar de mim" lê a etiqueta pela câmera do celular (aba nova) e vê a visão de
       gestão com "Encontrado aqui"
-- [ ] Visitante (sem sessão) continua vendo a identificação e "Avisar um problema", sem ser mandado para o login
-- [ ] Visitante vê "Entrar para conferir"; após o login, volta para a mesma etiqueta na visão de gestão
-- [ ] Usuário logado de outra organização vê a visão de visitante, sem erro e sem redirecionamento
-- [ ] "Ler etiqueta" na Conferência lê etiquetas em sequência e marca "Encontrado aqui" sem sair da tela
-- [ ] Etiqueta de outro condomínio, inexistente, já conferida ou de bem baixado mostra aviso e a conferência segue
-- [ ] Câmera negada mostra orientação e a busca pelo número do bem funciona
-- [ ] Textos "logado" removidos
-- [ ] Regressão e2e (página da etiqueta: gestor em aba nova, visitante, outra organização, "Entrar para conferir";
+- [x] Visitante (sem sessão) continua vendo a identificação e "Avisar um problema", sem ser mandado para o login
+- [x] Visitante vê "Entrar para conferir"; após o login, volta para a mesma etiqueta na visão de gestão
+- [x] Usuário logado de outra organização vê a visão de visitante, sem erro e sem redirecionamento
+- [x] "Ler etiqueta" na Conferência lê etiquetas em sequência e marca "Encontrado aqui" sem sair da tela
+- [x] Etiqueta de outro condomínio, inexistente, já conferida ou de bem baixado mostra aviso e a conferência segue
+- [x] Câmera negada mostra orientação e a busca pelo número do bem funciona
+- [x] Textos "logado" removidos
+- [x] Regressão e2e (página da etiqueta: gestor em aba nova, visitante, outra organização, "Entrar para conferir";
       leitor da Conferência com leitura simulada)
 - [ ] Testado na staging em iPhone e Android reais
+
+## Execução (25/11/2026)
+- **Causa confirmada no código:**
+  - a página decidia pela marca `isLoggedIn` da aba;
+  - o cookie de sessão vale para o navegador todo (7 dias, mesmo sem "Lembrar de mim");
+  - sem sessão, a API responde 403 sem detalhe, e não 401. O critério do interceptor foi reaproveitado.
+- **Página da etiqueta:** consulta o acesso com o cookie, por um cliente sem redirecionamento. O visitante ganha "Entrar para conferir". Numa aba sem marcas de sessão, "Abrir ficha completa" passa pelo login.
+- **Leitor:**
+  - usa `qr-scanner@1.4.2`, carregado só quando o leitor abre;
+  - do QR só se extrai o código da etiqueta, nunca a URL inteira;
+  - quando o bem é marcado, volta a ler a próxima etiqueta;
+  - aceita o número digitado (`PAT-0042`, `42`).
+- **Verificações:** jest (parser do QR e do número), tsc, eslint e build passam. A leitura simulada de teste não existe no build de produção.
+- **Navegador (local):**
+  - visitante;
+  - login pelo link volta para a etiqueta;
+  - aba nova só com cookie mostra a visão de gestão e marca o bem;
+  - leitor: avisos, marcação, busca pelo número e contagem atualizada (3 de 5).
+- **Regressão:** `easy-maintenance-e2e/tests/frontend/asset-tag-inventory.spec.ts` passou 3/3. O usuário com acesso negado está coberto pela regra (403 com detalhe → visitante, sem o link), mas não tem teste e2e, porque o e2e não tem um usuário só leitor.
+
+## Como rodar a regressão
+Em `easy-maintenance-e2e`, com a API e a web em modo dev:
+```
+npx playwright test tests/frontend/asset-tag-inventory.spec.ts --project=ui
+```
+O usuário ADMIN/SÍNDICO padrão é o do TENANT_A, ou o informado em `E2E_ASSET_ADMIN_EMAIL` / `E2E_ASSET_ADMIN_PASSWORD`. Se não houver conferência aberta, o teste abre uma.
