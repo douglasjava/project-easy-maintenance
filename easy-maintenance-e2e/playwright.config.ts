@@ -19,7 +19,7 @@ export default defineConfig({
   projects: [
     {
       name: 'api',
-      testMatch: ['**/auth/**/*.spec.ts', '**/billing/**/*.spec.ts', '**/data/**/*.spec.ts', '**/smoke.spec.ts'],
+      testMatch: ['**/auth/**/*.spec.ts', '**/billing/**/*.spec.ts', '**/data/**/*.spec.ts', '**/resident-tickets/**/*.spec.ts', '**/smoke.spec.ts'],
       use: {
         baseURL: API_BASE_URL,
         extraHTTPHeaders: {

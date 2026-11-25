@@ -2249,14 +2249,13 @@
 
 ## 🐛 Bugs — Em Execução
 
-| ID | Título | Prioridade | Épico | Severidade |
-|---|---|---|---|---|
-| [TASK-474](tasks/TASK-474.md) | Chamados públicos: link inválido sem aviso, morador cadastrado em Pessoas não reconhecido e CPF com pontuação | 🔴 Crítico | EPIC-027/040 | ALTA |
+_Vazio_
 
 ## 🐛 Bugs — Em Validação
 
 | ID                                             | Título                                                                                                                           | Prioridade | Épico    | Severidade |
 |------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|------------|----------|------------|
+| [TASK-474](tasks/TASK-474.md) | Chamados públicos: link inválido, morador de Pessoas não reconhecido e CPF com pontuação — 🧪 **em staging** (api#256, web#189), PR main api#257 → web#190 | 🔴 Crítico | EPIC-027/040 | ALTA |
 ## 🐛 Bugs — Concluídos
 
 | ID                                             | Título                                                                                                          | Prioridade | Épico    | Severidade |

@@ -1,7 +1,7 @@
 # TASK-474 — BUG: fluxo público de chamados (/chamados) — link inválido, morador cadastrado não reconhecido e CPF com pontuação
 
 ## Status
-🔧 Em execução (25/11/2026)
+🧪 Em staging (25/11/2026): api#256 e web#189 mergeadas na staging. PRs para a main: api#257 e web#190, **API primeiro**. Falta validar em produção.
 
 ## Tipo
 BUGFIX — FULL_STACK
@@ -58,9 +58,30 @@ passaram, e as falhas se resumem a três bugs.
 - Testes unitários na API para os três casos.
 
 ## Critérios de Aceite
-- [ ] `/chamados/{código inválido}` mostra "Link inválido" sem pedir CPF; `/moradores/{código inválido}` idem
-- [ ] Código válido mostra o nome do condomínio
-- [ ] Morador cadastrado em Pessoas com telefone sem máscara abre chamado direto (sem pendência)
-- [ ] Morador já cadastrado em `/moradores` recebe "já cadastrado", sem nova pendência
-- [ ] Chamado com CPF pontuado aparece na consulta só com dígitos; dados antigos normalizados
-- [ ] Roteiro de regressão passando no ambiente local
+- [x] `/chamados/{código inválido}` mostra "Link inválido" sem pedir CPF; `/moradores/{código inválido}` idem
+- [x] Código válido mostra o nome do condomínio
+- [x] Morador cadastrado em Pessoas com telefone sem máscara abre chamado direto (sem pendência)
+- [x] Morador já cadastrado em `/moradores` recebe "já cadastrado", sem nova pendência
+- [x] Chamado com CPF pontuado aparece na consulta só com dígitos; dados antigos normalizados (V166)
+- [x] Roteiro de regressão passando no ambiente local
+- [ ] Validado em produção (link do QR, morador da piloto)
+
+## Execução (25/11/2026)
+- Roteiro local antes da correção: 21/29. Depois: 30/30 (link, morador de Pessoas, CPF, pendência → aprovação, foto,
+  validações, painel do síndico, isolamento entre condomínios, cadastro /moradores).
+- API: suíte completa 2229 testes, 0 falhas. Web: tsc, eslint, build ok. As 3 falhas de `middleware.test.ts` já
+  existiam e não têm relação com esta task.
+- Regressão Playwright: 9/9.
+
+## Como rodar a regressão
+Em `easy-maintenance-e2e`, com API e web rodando:
+```
+npx playwright test tests/resident-tickets tests/frontend/resident-tickets-public.spec.ts
+```
+- Usuário ADMIN/SÍNDICO: padrão TENANT_A, ou `E2E_RESIDENT_ADMIN_EMAIL` / `E2E_RESIDENT_ADMIN_PASSWORD`.
+- A API precisa subir com limites públicos altos (`--rate-limit.limits.resident-ticket-create.capacity=500`, idem
+  `resident-registration-create` e `resident-ticket-query`), senão o roteiro recebe 429.
+
+## Observação para o piloto
+O endereço `/chamados/novo` não existe: cada condomínio tem o próprio link `/chamados/{código}`, o mesmo do QR Code
+e do botão "Enviar link" na tela do condomínio. Depois desta correção, um link errado mostra "Link inválido".
