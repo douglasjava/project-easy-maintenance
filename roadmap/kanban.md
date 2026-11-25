@@ -2308,6 +2308,7 @@ _Vazio_
 | ID                             | Título                                                                                                  | Prioridade | Épico | Severidade |
 |---------------------------------|-----------------------------------------------------------------------------------------------------------------|------------|-------|------------|
 | [TASK-413](tasks/TASK-413.md) | Segurança: acesso ao portal do fornecedor exige comprovação por e-mail (detalhe só na PR da API) — 🔵 **em `staging`** (api#198, web#141) | 🔴 Crítico | Fornecedores | ALTA |
+| [TASK-475](tasks/TASK-475.md) | Patrimônio: etiqueta lida pela câmera não reconhece o gestor logado (aba nova) + leitor de QR dentro da Conferência e "Entrar para conferir" | 🟠 Alto | EPIC-046 | MODERADA |
 | [TASK-277](tasks/TASK-277.md)  | Customer Asaas criado sem e-mail (`billing_email` vazio no onboarding) fica permanentemente quebrado — sem `updateCustomer` no `AsaasClient` pra corrigir depois; achado no QA da TASK-276 (subscriptionId 7), contornado manualmente no painel do Asaas | 🟡 Médio | — | MODERADA |
 
 ---

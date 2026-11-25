@@ -18,6 +18,7 @@ Inspirado na concorrência (Easy Alert). Spec aprovada por Douglas em 24/11/2026
 | [TASK-471](../tasks/TASK-471.md) | Página do QR e "Avisar um problema" pelo chamado | FULL_STACK | 🟠 | 468 |
 | [TASK-472](../tasks/TASK-472.md) | Conferência e relatório | FULL_STACK | 🟠 | 468, 471 |
 | [TASK-473](../tasks/TASK-473.md) | QA do EPIC-046 | QA | 🟠 | todas |
+| [TASK-475](../tasks/TASK-475.md) | Etiqueta reconhece o gestor logado + leitor de QR na Conferência | FRONTEND | 🟠 | 471, 472 |
 
 ## Critério de Conclusão do Épico
 - Síndico cadastra, etiqueta e confere os bens pelo celular e sai com o relatório.
