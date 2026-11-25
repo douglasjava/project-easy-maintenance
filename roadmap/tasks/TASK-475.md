@@ -1,7 +1,7 @@
 # TASK-475 — Patrimônio: leitura da etiqueta reconhece o gestor logado + leitor de QR dentro da Conferência
 
 ## Status
-🧪 Em staging (25/11/2026): web#191 → main web#192 (em produção). Correção da câmera: web#193 na staging, PR para a main web#194. Falta testar a câmera em iPhone e Android reais depois do deploy.
+🟢 Em produção (25/11/2026): web#191/#192 e a correção da câmera web#193/#194. Câmera validada pelo Douglas em Android real; falta confirmar no iPhone (Safari).
 
 ## Tipo
 BUGFIX + melhoria — FRONTEND (sem mudança na API)
@@ -95,7 +95,8 @@ uma correção agora e o leitor depois.
 - [x] Textos "logado" removidos
 - [x] Regressão e2e (página da etiqueta: gestor em aba nova, visitante, outra organização, "Entrar para conferir";
       leitor da Conferência com leitura simulada)
-- [ ] Testado na staging em iPhone e Android reais
+- [x] Testado em Android real (produção, 25/11/2026)
+- [ ] Testado em iPhone real (Safari)
 
 ## Execução (25/11/2026)
 - **Causa confirmada no código:**

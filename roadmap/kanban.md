@@ -2255,7 +2255,7 @@ _Vazio_
 
 | ID                                             | Título                                                                                                                           | Prioridade | Épico    | Severidade |
 |------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|------------|----------|------------|
-| [TASK-475](tasks/TASK-475.md) | Patrimônio: etiqueta reconhece o gestor logado (aba nova) + leitor de QR na Conferência — 🧪 **em staging** (web#191), PR main web#192 | 🟠 Alto | EPIC-046 | MODERADA |
+| [TASK-475](tasks/TASK-475.md) | Patrimônio: etiqueta reconhece o gestor logado (aba nova) + leitor de QR na Conferência — 🟢 **em produção** (web#192, web#194); Android ok, falta iPhone | 🟠 Alto | EPIC-046 | MODERADA |
 ## 🐛 Bugs — Concluídos
 
 | ID                                             | Título                                                                                                          | Prioridade | Épico    | Severidade |
