@@ -2249,7 +2249,9 @@
 
 ## 🐛 Bugs — Em Execução
 
-_Vazio_
+| ID | Título | Prioridade | Épico | Severidade |
+|---|---|---|---|---|
+| [TASK-474](tasks/TASK-474.md) | Chamados públicos: link inválido sem aviso, morador cadastrado em Pessoas não reconhecido e CPF com pontuação | 🔴 Crítico | EPIC-027/040 | ALTA |
 
 ## 🐛 Bugs — Em Validação
 
