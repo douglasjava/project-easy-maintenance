@@ -64,7 +64,7 @@ passaram, e as falhas se resumem a três bugs.
 - [x] Morador já cadastrado em `/moradores` recebe "já cadastrado", sem nova pendência
 - [x] Chamado com CPF pontuado aparece na consulta só com dígitos; dados antigos normalizados (V166)
 - [x] Roteiro de regressão passando no ambiente local
-- [ ] Validado em produção (link do QR, morador da piloto)
+- [x] Validado em produção (link do QR, morador da piloto)
 
 ## Execução (25/11/2026)
 - Roteiro local antes da correção: 21/29. Depois: 30/30 (link, morador de Pessoas, CPF, pendência → aprovação, foto,
