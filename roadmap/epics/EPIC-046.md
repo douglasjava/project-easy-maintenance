@@ -1,7 +1,7 @@
 # EPIC-046 — Patrimônio (bens com etiqueta QR e conferência)
 
 ## Status
-🧪 Em staging — implementado em 24/11/2026 (api#251–254, web#183–187); QA local feita e testado pelo Douglas; PRs para main abertas (api#255, web#188). Falta etiqueta real e celular em produção.
+🟢 Em produção (api#251–255, web#183–188, 24/11/2026). QA local feita e testado pelo Douglas; etiqueta e celular validados em Android real via TASK-475 (25/11/2026). Falta validar no iPhone (Safari).
 
 ## Objetivo
 A empresa sabe o que tem, onde está e em que estado: cadastro rápido de bens (incluindo ferramentas), etiqueta com QR, conferência física pelo celular e baixa com motivo. Serve para todos os segmentos.
